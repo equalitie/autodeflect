@@ -32,11 +32,11 @@ ad2p: $(C_COMMON_PREREQ)
 
 ad2ssh: $(C_COMMON_PREREQ)
 	$(CC) $(CFLAGS) -c ad2ssh.c
-	$(CC) $(CFLAGS) $(LDFLAGS) $(C_OBJS) $(SSL) $(SSH) ad2ssh.o -o ad2ssh
+	$(CC) $(CFLAGS) $(LDFLAGS) $(C_OBJS) ad2ssh.o -o ad2ssh $(SSH) $(SSL)
 
 ad2runner: $(C_COMMON_PREREQ)
 	$(CC) $(CFLAGS) -c ad2runner.c
-	$(CC) $(CFLAGS) $(LDFLAGS) $(C_OBJS) $(SSL) $(SSH) ad2runner.o -o ad2runner
+	$(CC) $(CFLAGS) $(LDFLAGS) $(C_OBJS) ad2runner.o -o ad2runner $(SSH) $(SSL)
 
 loadchk:
 	$(CC) $(CFLAGS) -c loadchk.c
@@ -57,7 +57,7 @@ cdb:
 	$(CC) $(CFLAGS) -c cdb.c
 
 autodeflect: $(ADMIN_PREREQ)
-	$(CC) $(CFLAGS) $(LDFLAGS) $(ADMIN_OBJS) $(SSL) autodeflect.c -o autodeflect
+	$(CC) $(CFLAGS) $(LDFLAGS) $(ADMIN_OBJS) autodeflect.c -o autodeflect $(SSL)
 
 clean:
 	rm -f core *.o *.c~ *.h~
